@@ -1,0 +1,16 @@
+// Sayfanın HTML'ini derleme sırasında üretir: içerik JavaScript beklemeden görünür.
+import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
+
+const { render } = await import('../dist-ssr/entry-server.js');
+const font = (await readdir('dist/assets')).find(f => /^mona-sans-latin-wdth.*\.woff2$/.test(f));
+if (!font) throw new Error('Yazı tipi dosyası bulunamadı');
+
+const html = await readFile('dist/index.html', 'utf8');
+const out = html
+  .replace('</head>', `  <link rel="preload" href="./assets/${font}" as="font" type="font/woff2" crossorigin />
+    <noscript><style>.hero-title { visibility: visible !important; }</style></noscript>
+  </head>`)
+  .replace('<div id="root"></div>', () => `<div id="root">${render()}</div>`);
+if (!out.includes('<h1')) throw new Error('Ön üretim başarısız: h1 yok');
+await writeFile('dist/index.html', out);
+await rm('dist-ssr', { recursive: true });

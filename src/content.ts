@@ -1,3 +1,5 @@
+import duvar from './assets/duvar.webp';
+
 // Sayfadaki tüm metin, bağlantı ve görseller burada. Kaynak: uzerman.com
 const UPLOADS = 'https://www.uzerman.com/wp-content/uploads/';
 export const SITE = 'https://www.uzerman.com/';
@@ -15,7 +17,7 @@ export const WHATSAPP_DEFAULT = whatsappLink(
 );
 
 export const PRICE_LIST = `${SITE}fiyat-listesi/`;
-export const WALL = { src: `${UPLOADS}2026/07/Adsiz-tasarim-7.png`, alt: 'Renkli duvarlarda asılı kombiler, klimalar ve klima dış ünitesi' };
+export const WALL = { src: duvar, alt: 'Renkli duvarlarda asılı kombiler, klimalar ve klima dış ünitesi' };
 
 // Sayılar uzerman.com/fiyat-listesi sayfasından (Aralık 2026)
 export const PRICE_FACTS = '1.290 ürün, 11 marka. Nakit, tek çekim ve 12 taksit fiyatları KDV dahil.';

@@ -87,7 +87,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1.06; font-weight: 600
 .panel-body { position: absolute; z-index: 2; left: 36px; bottom: 32px; width: min(480px, calc(100vw - 120px)); height: 88px; opacity: 0; visibility: hidden; }
 .panel.is-active .panel-body { opacity: 1; visibility: visible; transition: opacity .4s .3s; }
 .panel-body p { line-height: 1.45; margin-bottom: 8px; }
-.panel-body a { font-weight: 600; text-underline-offset: 5px; }
+.panel-body a { display: inline-block; padding-block: 3px; font-weight: 600; text-underline-offset: 5px; }
 
 /* Approach */
 .approach { background: var(--steel); padding-block: clamp(88px, 11vw, 168px); }
@@ -141,7 +141,7 @@ form .button { justify-self: start; }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: 1.35fr 1fr; }
-.contact a { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(40px, 5vw, 80px) max(24px, calc((100vw - 1360px) / 2)); text-decoration: none; transition: background-color .2s; }
+.contact a { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(40px, 5vw, 80px) 24px clamp(40px, 5vw, 80px) max(24px, calc((100vw - 1360px) / 2)); text-decoration: none; transition: background-color .2s; }
 .contact .contact-map { padding-left: clamp(24px, 4vw, 64px); background: var(--steel); }
 .contact .contact-call { background: var(--coral); }
 .contact a:hover { background: var(--sky); }
@@ -154,8 +154,8 @@ form .button { justify-self: start; }
 
 /* Footer */
 .footer { background: var(--navy); color: #fff; padding-block: clamp(64px, 8vw, 120px) 40px; }
-.footer a { text-decoration: none; }
-.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; font-size: .9375rem; line-height: 1.9; }
+.footer a { display: inline-block; padding-block: 2px; text-decoration: none; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; font-size: .9375rem; line-height: 1.6; }
 .footer-grid img { width: 200px; height: auto; }
 .copyright { margin-top: 72px; font-size: .875rem; color: #a9c1d6; }
 .mobile-bar { display: none; }
@@ -181,7 +181,8 @@ form .button { justify-self: start; }
   .nav.is-open { top: 68px; padding-inline: 20px; }
   .logo img { width: clamp(104px, 33vw, 144px); }
   .header-price { padding: 9px 16px; font-size: .9375rem; }
-  .contact { grid-template-columns: 1fr; }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+  .contact-big { font-size: clamp(1.9rem, 10.5vw, 4.5rem); }
   .contact a, .contact .contact-map { padding: 40px 20px; }
   .panels { flex-direction: column; height: auto; min-height: 0; }
   .panel { flex: none; height: 72px; transition: height .6s var(--ease); }

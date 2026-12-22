@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import LiquidEther from './components/reactbits/LiquidEther';
 import LogoLoop from './components/reactbits/LogoLoop';
 import ScrollReveal from './components/reactbits/ScrollReveal';
 import SplitText from './components/reactbits/SplitText';
@@ -12,6 +11,8 @@ import {
 } from './content';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const LiquidEther = lazy(() => import('./components/reactbits/LiquidEther'));
 
 // Soğuktan sıcağa: akış hızlandıkça renk ısınır.
 const THERMAL = ['#0f4c81', '#5db1f5', '#f3b5a8', '#ef6a61'];
@@ -63,10 +64,28 @@ function Header() {
   );
 }
 
+// Süs niteliğindeki akışkan, sayfa yüklenip tarayıcı boşa çıkınca başlar.
+function HeroFluid() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let timer = 0;
+    const start = () => { timer = window.setTimeout(() => setReady(true), 300); };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => { clearTimeout(timer); window.removeEventListener('load', start); };
+  }, []);
+  if (!ready) return null;
+  return (
+    <Suspense fallback={null}>
+      <LiquidEther className="hero-fluid" colors={THERMAL} mouseForce={22} cursorSize={120} intensity={1.7} autoSpeed={0.35} autoIntensity={3} resolution={0.4} maxDevicePixelRatio={1.5} />
+    </Suspense>
+  );
+}
+
 function Hero() {
   return (
     <section className="hero">
-      <LiquidEther className="hero-fluid" colors={THERMAL} mouseForce={22} cursorSize={120} intensity={1.7} autoSpeed={0.35} autoIntensity={3} resolution={0.4} />
+      <HeroFluid />
       <div className="hero-grid wrap">
         <div className="hero-text">
           <SplitText
@@ -154,7 +173,7 @@ function Approach() {
   return (
     <section className="approach" ref={ref}>
       <div className="wrap">
-        <ScrollReveal baseRotation={0} blurStrength={3} baseOpacity={0.15} containerClassName="statement" wordAnimationEnd="bottom 60%">
+        <ScrollReveal baseRotation={0} blurStrength={3} baseOpacity={0.55} containerClassName="statement" wordAnimationEnd="bottom 60%">
           Büyük seçilen cihaz faturayı şişirir, küçük seçilen kışın yetişemez. Doğru kapasite tahminle değil, hesapla bulunur.
         </ScrollReveal>
         <div className="steps">
