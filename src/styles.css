@@ -3,6 +3,7 @@
   --petrol: #0e3a5f;
   --coral: #ef6a61;
   --sky: #5db1f5;
+  --cobalt: #005fc4;
   --steel: #e4eaef;
   --muted: #47607a;
   --font: 'Mona Sans Variable', system-ui, sans-serif;
@@ -61,15 +62,17 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1.06; font-weight: 600
 .button-warm:hover { background: var(--navy); color: #fff; }
 
 /* Prices */
-.prices { background: var(--sky); padding-block: 40px 56px; }
+.prices { background: var(--cobalt); color: #fff; padding-block: 44px 60px; }
 .prices-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 4vw, 64px); }
 .prices h2 { font-size: clamp(2.5rem, 5.6vw, 5.25rem); line-height: 1; font-weight: 700; font-stretch: 120%; letter-spacing: -0.045em; white-space: nowrap; }
-.prices-top p { max-width: 24em; font-weight: 500; line-height: 1.45; }
-.prices ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 32px; margin-top: 44px; }
-.prices li a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 18px 0; border-top: 2px solid var(--navy); text-decoration: none; }
-.prices li strong { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+.prices-top p { max-width: 24em; font-size: 1.125rem; font-weight: 500; line-height: 1.45; }
+.prices .button { background: var(--coral); color: var(--navy); font-weight: 700; }
+.prices .button:hover { background: #fff; }
+.prices ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
+.prices li a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; height: 100%; padding: 22px 24px; border-radius: 10px; background: #fff; color: var(--navy); text-decoration: none; transition: background-color .2s; }
+.prices li a:hover { background: var(--coral); }
+.prices li strong { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
 .prices li span { white-space: nowrap; font-size: .9375rem; }
-.prices li a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .prices-note { margin-top: 20px; font-size: .9375rem; }
 
 .references { background: var(--navy); color: #fff; padding-block: 36px 44px; }
@@ -218,6 +221,8 @@ form .button { justify-self: start; }
 }
 @media (max-width: 480px) {
   .action { width: 100%; min-height: 76px; }
-  .prices ul { grid-template-columns: 1fr; }
+  .prices ul { gap: 8px; }
+  .prices li a { flex-direction: column; justify-content: space-between; gap: 6px; padding: 16px; }
+  .prices li strong { font-size: 1.0625rem; }
   .prices .button { width: 100%; }
 }
