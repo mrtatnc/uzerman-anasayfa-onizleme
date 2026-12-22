@@ -1,4 +1,4 @@
-import{n as e,r as t,t as n}from"./index-B1LDWbpv.js";var r=t(e(),1),i=n(),a=24e5,o=14e4,s=32,c=256,l=`#version 300 es
+import{n as e,r as t,t as n}from"./index-B5lSX8In.js";var r=t(e(),1),i=n(),a=24e5,o=14e4,s=32,c=256,l=`#version 300 es
 const vec2 corners[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
 out vec2 vUv;
 void main() {
