@@ -14,8 +14,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const LiquidEther = lazy(() => import('./components/reactbits/LiquidEther'));
 
-// Soğuktan sıcağa: akış hızlandıkça renk ısınır.
-const THERMAL = ['#0f4c81', '#5db1f5', '#f3b5a8', '#ef6a61'];
+// Tek mavi ailesi: akış hızlandıkça açılır. Kırmızı, duvar görseline ve butonlara ayrıldı.
+const FLOW = ['#0a3358', '#0f4f8f', '#1c6dbb', '#3a93e0'];
 
 const PhoneIcon = () => (
   <svg className="icon icon-phone" viewBox="0 0 24 24" aria-hidden="true">
@@ -81,7 +81,7 @@ function HeroFluid() {
     <>
     <div className="hero-still" />
     {ready && <Suspense fallback={null}>
-      <LiquidEther className="hero-fluid" colors={THERMAL} mouseForce={22} cursorSize={120} intensity={1.7} autoSpeed={0.35} autoIntensity={3} resolution={0.4} maxDevicePixelRatio={1.5} />
+      <LiquidEther className="hero-fluid" colors={FLOW} mouseForce={22} cursorSize={120} intensity={1.7} autoSpeed={0.35} autoIntensity={3} resolution={0.4} maxDevicePixelRatio={1.5} />
     </Suspense>}
     </>
   );

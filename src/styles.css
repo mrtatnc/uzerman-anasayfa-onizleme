@@ -3,7 +3,6 @@
   --petrol: #0e3a5f;
   --coral: #ef6a61;
   --sky: #5db1f5;
-  --cobalt: #005fc4;
   --steel: #e4eaef;
   --muted: #47607a;
   --font: 'Mona Sans Variable', system-ui, sans-serif;
@@ -29,7 +28,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1.06; font-weight: 600
 .nav { display: flex; gap: 28px; margin-left: auto; font-size: .9375rem; }
 .nav a, .header-price { text-decoration: none; white-space: nowrap; }
 .nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: 6px; }
-.header-price { padding: 11px 22px; border-radius: 999px; background: var(--sky); color: var(--navy); font-weight: 700; }
+.header-price { padding: 11px 22px; border-radius: 999px; background: var(--coral); color: var(--navy); font-weight: 700; }
 .header-price:hover { background: #fff; }
 .menu-button { display: none; background: none; border: 0; padding: 12px 0; font-weight: 600; cursor: pointer; }
 
@@ -52,7 +51,9 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1.06; font-weight: 600
 .action-call { background: var(--coral); }
 .action-map { background: #fff; }
 .action-map .icon { color: #d5473d; }
-.action:hover { background: var(--sky); }
+.action-call:hover { background: #fff; }
+.action-map:hover { background: var(--coral); }
+.action-map:hover .icon { color: inherit; }
 .icon-phone { animation: ring 6s 2.5s infinite; transform-origin: 50% 50%; }
 @keyframes ring { 0%, 12%, 100% { transform: none; } 2%, 6%, 10% { transform: rotate(-16deg); } 4%, 8% { transform: rotate(16deg); } }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; border: 1px solid transparent; border-radius: 999px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s; }
@@ -62,15 +63,15 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1.06; font-weight: 600
 .button-warm:hover { background: var(--navy); color: #fff; }
 
 /* Prices */
-.prices { background: var(--cobalt); color: #fff; padding-block: 44px 60px; }
+.prices { background: #fff; padding-block: 44px 60px; }
 .prices-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 4vw, 64px); }
 .prices h2 { font-size: clamp(2.5rem, 5.6vw, 5.25rem); line-height: 1; font-weight: 700; font-stretch: 120%; letter-spacing: -0.045em; white-space: nowrap; }
 .prices-top p { max-width: 24em; font-size: 1.125rem; font-weight: 500; line-height: 1.45; }
 .prices .button { background: var(--coral); color: var(--navy); font-weight: 700; }
-.prices .button:hover { background: #fff; }
+.prices .button:hover { background: var(--navy); color: #fff; }
 .prices ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
-.prices li a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; height: 100%; padding: 22px 24px; border-radius: 10px; background: #fff; color: var(--navy); text-decoration: none; transition: background-color .2s; }
-.prices li a:hover { background: var(--coral); }
+.prices li a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; height: 100%; padding: 22px 24px; border-radius: 10px; background: var(--petrol); color: #fff; text-decoration: none; transition: background-color .2s, color .2s; }
+.prices li a:hover { background: var(--coral); color: var(--navy); }
 .prices li strong { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
 .prices li span { white-space: nowrap; font-size: .9375rem; }
 .prices-note { margin-top: 20px; font-size: .9375rem; }
@@ -217,7 +218,7 @@ form .button { justify-self: start; }
   .mobile-bar { position: fixed; inset: auto 0 0; z-index: 15; display: grid; grid-template-columns: repeat(4, 1fr); height: 60px; font-size: .9375rem; background: #fff; border-top: 1px solid #c5d0da; }
   .mobile-bar a { display: grid; place-items: center; font-weight: 600; text-decoration: none; }
   .mobile-bar a:first-child { background: var(--coral); }
-  .mobile-bar a:nth-child(3) { background: var(--sky); }
+  .mobile-bar a:nth-child(3) { background: var(--navy); color: #fff; }
 }
 @media (max-width: 480px) {
   .action { width: 100%; min-height: 76px; }
