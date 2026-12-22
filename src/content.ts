@@ -54,36 +54,42 @@ const photo = (name: string) => `${UPLOADS}2026/06/Uzerman-Muhendislik-${name}.w
 export const SERVICES = [
   {
     name: 'Isıtma',
+    alt: 'Kombiler, kolektör hattı ve boylerden oluşan ısıtma tesisatı',
     text: 'Kombi montajı ve değişimi, petek ve yerden ısıtma tesisatı, ısı pompası uygulamaları.',
     image: photo('Isitma-Konfor-Tasarruf-Isitma-Sistemi-Calismalari'),
     href: `${SITE}isitma/`
   },
   {
     name: 'Klima ve VRF',
+    alt: 'Bina terasında yan yana VRF klima dış üniteleri',
     text: 'Split, salon tipi ve VRF sistemlerin projesi ve kurulumu. Devreye almayı ölçümle tamamlıyoruz.',
     image: photo('VRF-ve-Iklimlendirme-Projeleri'),
     href: `${SITE}iklimlendirme-2/`
   },
   {
     name: 'Kazan dairesi',
+    alt: 'Kazan dairesinde kazanlar ve boru hatları',
     text: 'Konut, ticari ve endüstriyel yapılar için kazan, pompa ve kolektör sistemleri.',
     image: photo('Kazan-Dairesi-Kurulumlari'),
     href: `${SITE}calismalarimiz`
   },
   {
     name: 'Havalandırma',
+    alt: 'Tavanda galvaniz havalandırma kanalları',
     text: 'Kanal imalatı, taze hava ve egzoz hatları, ısı geri kazanım sistemleri.',
     image: photo('Havalandirma-Kanal-Uygulamalari'),
     href: `${SITE}calismalarimiz`
   },
   {
     name: 'Sıhhi tesisat',
+    alt: 'Banyo arkasındaki temiz su ve pis su boruları',
     text: 'Temiz su, pis su, sıcak su ve yağmur suyu hatları. Projeden uygulamaya tek ekip.',
     image: photo('Sihhi-Tesisat-Uygulamalari'),
     href: `${SITE}tesisat/`
   },
   {
     name: 'Yangın tesisatı',
+    alt: 'Koridorda yangın dolabı ve kırmızı sprinkler boruları',
     text: 'Sprinkler, yangın dolabı ve hidrant hatlarının kurulumu, testi ve periyodik bakımı.',
     image: photo('Yangin-Tesisati-Calismalari'),
     href: `${SITE}calismalarimiz`
@@ -118,6 +124,8 @@ export const FAQ = [
 ];
 
 export const LEGAL = [
+  { label: 'Hizmetlerimiz', href: `${SITE}hizmetlerimiz` },
+  { label: 'Galeri', href: `${SITE}galeri` },
   { label: 'Sıkça sorulan sorular', href: `${SITE}sss` },
   { label: 'Kadromuz', href: `${SITE}kadromuz` },
   { label: 'KVKK metni', href: `${SITE}kvkk-metni/` },

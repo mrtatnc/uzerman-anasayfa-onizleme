@@ -706,8 +706,11 @@ const LiquidEther = ({
       wake();
     };
 
-    const locate = (event: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
+    // Uzerman eki: kaydırırken de parmağı izlemek için dokunma başındaki konum sabit tutulur.
+    let touchRect: DOMRect | null = null;
+
+    const locate = (event: { clientX: number; clientY: number }) => {
+      const rect = touchRect ?? container.getBoundingClientRect();
       return {
         x: event.clientX - rect.left,
         y: rect.bottom - event.clientY,
@@ -719,7 +722,7 @@ const LiquidEther = ({
       };
     };
 
-    const onPointerMove = (event: PointerEvent) => {
+    const onPointerMove = (event: { clientX: number; clientY: number }) => {
       const spot = locate(event);
       pointer.inside = spot.inside;
       if (!spot.inside) {
@@ -783,6 +786,19 @@ const LiquidEther = ({
       if (event.pointerType !== 'mouse') onLeave();
     };
 
+    const onTouchStart = () => {
+      touchRect = container.getBoundingClientRect();
+    };
+    const onTouchMove = (event: TouchEvent) => onPointerMove(event.touches[0]);
+    const onTouchEnd = () => {
+      touchRect = null;
+      onLeave();
+    };
+
+    container.parentElement?.addEventListener('touchstart', onTouchStart, { passive: true });
+    container.parentElement?.addEventListener('touchmove', onTouchMove, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('pointerup', onPointerUp, { passive: true });
@@ -826,6 +842,10 @@ const LiquidEther = ({
       wakeRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();
+      container.parentElement?.removeEventListener('touchstart', onTouchStart);
+      container.parentElement?.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchEnd);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', onPointerUp);

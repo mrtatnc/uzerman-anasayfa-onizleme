@@ -64,19 +64,22 @@ function Header() {
   );
 }
 
-// Süs niteliğindeki akışkan, sayfa yüklenip tarayıcı boşa çıkınca başlar.
+// Sabit kare hemen görünür; hareketli akışkan hazır olunca üstüne gelir.
+// "Hareketi azalt" açık olan cihazlarda sabit kare kalır.
 function HeroFluid() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let timer = 0;
-    const start = () => { timer = window.setTimeout(() => setReady(true), 300); };
-    if (document.readyState === 'complete') start();
-    else window.addEventListener('load', start, { once: true });
-    return () => { clearTimeout(timer); window.removeEventListener('load', start); };
+    const start = (wait: number) => { clearTimeout(timer); timer = window.setTimeout(() => setReady(true), wait); };
+    const onLoad = () => start(200);
+    if (document.readyState === 'complete') onLoad();
+    else { start(1500); window.addEventListener('load', onLoad, { once: true }); }
+    return () => { clearTimeout(timer); window.removeEventListener('load', onLoad); };
   }, []);
-  if (!ready) return null;
+  if (!ready) return <div className="hero-still" />;
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<div className="hero-still" />}>
       <LiquidEther className="hero-fluid" colors={THERMAL} mouseForce={22} cursorSize={120} intensity={1.7} autoSpeed={0.35} autoIntensity={3} resolution={0.4} maxDevicePixelRatio={1.5} />
     </Suspense>
   );
@@ -145,7 +148,7 @@ function Services() {
       <div className="panels">
         {SERVICES.map((s, i) => (
           <article key={s.name} className={i === active ? 'panel is-active' : 'panel'}>
-            <img src={s.image} alt="" loading="lazy" width="1672" height="941" />
+            <img src={s.image} alt={s.alt} loading="lazy" width="1672" height="941" />
             <h3>
               <button aria-expanded={i === active} aria-controls={`hizmet-${i}`} onClick={() => setActive(i)}>{s.name}</button>
             </h3>
@@ -173,7 +176,7 @@ function Approach() {
   return (
     <section className="approach" ref={ref}>
       <div className="wrap">
-        <ScrollReveal baseRotation={0} blurStrength={3} baseOpacity={0.55} containerClassName="statement" wordAnimationEnd="bottom 60%">
+        <ScrollReveal baseRotation={0} blurStrength={9} baseOffset={18} baseOpacity={0.55} containerClassName="statement" wordAnimationEnd="bottom 60%">
           Büyük seçilen cihaz faturayı şişirir, küçük seçilen kışın yetişemez. Doğru kapasite tahminle değil, hesapla bulunur.
         </ScrollReveal>
         <div className="steps">
@@ -250,6 +253,34 @@ function Tools() {
   );
 }
 
+function Region() {
+  return (
+    <section className="region" aria-labelledby="bolge">
+      <div className="wrap">
+        <h2 id="bolge">İzmit ve Kocaeli’de kombi, klima ve tesisat</h2>
+        <div className="region-text">
+          <p>
+            2011’den bu yana İzmit merkezli olarak Kocaeli genelinde konut, iş yeri ve sanayi projelerine hizmet
+            veriyoruz. Kombi ve yoğuşmalı kombi montajı, kombi değişimi, <a href={`${SITE}isitma/`}>petek ve yerden ısıtma
+            tesisatı</a>, ısı pompası ve kazan dönüşümü yapıyoruz. Aynı gün kurulum için{' '}
+            <a href={`${SITE}kocaeli-kombi/`}>Kocaeli kombi satışı ve montajı</a> sayfamızdan montaj dahil fiyat alabilirsiniz.
+          </p>
+          <p>
+            Split klima, salon tipi klima ve <a href={`${SITE}iklimlendirme-2/`}>VRF ve ticari iklimlendirme</a> sistemlerini
+            projelendirip kuruyoruz. Bakır boru, drenaj ve elektrik bağlantılarını üretici kılavuzuna uygun yapıyoruz.
+            Klima bakımı ve arıza için <a href={`${SITE}sogutma`}>soğutma hizmetlerimize</a> bakabilirsiniz.
+          </p>
+          <p>
+            Sıcak ve soğuk su, doğal gaz iç tesisatı, havalandırma ve kazan dairesi işlerinde{' '}
+            <a href={`${SITE}hizmetlerimiz`}>projeden uygulamaya tek ekip</a> çalışıyoruz. Kombi, klima ve petek seçimiyle
+            ilgili rehberlerimizi <a href={`${SITE}blog/`}>blogumuzda</a> okuyabilirsiniz.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Questions() {
   return (
     <section className="faq wrap" aria-labelledby="sorular">
@@ -296,7 +327,7 @@ export default function App() {
   return (
     <>
       <Header />
-      <main><Hero /><Prices /><References /><Services /><Approach /><Quote /><Tools /><Questions /><Contact /></main>
+      <main><Hero /><Prices /><References /><Services /><Approach /><Quote /><Tools /><Region /><Questions /><Contact /></main>
       <Footer />
       <nav className="mobile-bar" aria-label="Hızlı iletişim">
         <a href={PHONE.href}>Ara</a><a href={MAPS}>Yol tarifi</a><a href={PRICE_LIST}>Fiyatlar</a><a href={WHATSAPP_DEFAULT}>WhatsApp</a>
