@@ -2,6 +2,9 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import '@fontsource-variable/mona-sans/wdth.css';
 import './styles.css';
 import App from './App';
+import { initMotion } from './motion';
+
+initMotion();
 
 const root = document.getElementById('root')!;
 // Derlenmiş sayfada HTML hazır gelir, geliştirme sunucusunda boştur.

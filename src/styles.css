@@ -35,7 +35,8 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1.06; font-weight: 600
 /* Hero */
 .hero { position: relative; isolation: isolate; min-height: max(620px, calc(100svh - 150px)); display: flex; background: var(--navy); color: #fff; overflow: hidden; }
 .hero .hero-fluid, .hero-still { position: absolute; inset: 0; z-index: -2; }
-.hero-still { background: url(./assets/akis.webp) center / cover; }
+.hero-still { inset: -18%; background: url(./assets/akis.webp) center / cover; animation: drift 16s ease-in-out infinite alternate; will-change: transform; }
+@keyframes drift { from { transform: translate(-9%, -7%) rotate(-5deg); } 50% { transform: translate(8%, 3%) rotate(6deg) scale(1.12); } to { transform: translate(-3%, 9%) rotate(-3deg) scale(1.05); } }
 .hero .hero-fluid { animation: appear 1.2s both; }
 @keyframes appear { from { opacity: 0; } }
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgb(6 32 58 / .82), rgb(6 32 58 / .45) 50%, rgb(6 32 58 / .05)); }
@@ -58,6 +59,9 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1.06; font-weight: 600
 .button-navy:hover { background: #fff; color: var(--navy); }
 .button-warm { background: var(--coral); color: var(--navy); }
 .button-warm:hover { background: var(--navy); color: #fff; }
+
+.motion-toggle { position: absolute; right: 24px; bottom: 16px; padding: 10px 18px; border: 0; border-radius: 999px; background: #fff; color: var(--navy); font-size: .9375rem; font-weight: 600; cursor: pointer; }
+.motion-toggle:hover { background: var(--sky); }
 
 /* Prices */
 .prices { background: var(--sky); padding-block: 40px 56px; }
@@ -178,7 +182,8 @@ form .button { justify-self: start; }
 }
 @media (max-width: 1000px) {
   .hero { min-height: 0; }
-  .hero-wall { width: 100%; margin-left: 0; }
+  .hero-wall { width: 100%; margin-left: 0; order: 2; }
+  .motion-toggle { position: static; justify-self: start; }
   .hero::after { background: linear-gradient(rgb(6 32 58 / .5), rgb(6 32 58 / .2)); }
   .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: 84px 32px; gap: 20px; }
   .prices-top { grid-template-columns: 1fr; justify-items: start; gap: 16px; }
@@ -222,5 +227,5 @@ form .button { justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after { transition: none !important; animation: none !important; }
 }

@@ -9,6 +9,7 @@ import {
   EMAIL, FAQ, LEGAL, LOGO, MAPS, NAV, PHONE, PRICE_CATEGORIES, PRICE_FACTS, PRICE_LIST, REFERENCES, SERVICES,
   SITE, STEPS, STORE, TOOLS, WALL, WHATSAPP_DEFAULT, whatsappLink
 } from './content';
+import { isDeviceReducing, isMotionForced, setMotion } from './motion';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -77,11 +78,26 @@ function HeroFluid() {
     else { start(1500); window.addEventListener('load', onLoad, { once: true }); }
     return () => { clearTimeout(timer); window.removeEventListener('load', onLoad); };
   }, []);
-  if (!ready) return <div className="hero-still" />;
+  // Sabit desen altta kalır: WebGL çalışmayan cihazda da yavaşça süzülür.
   return (
-    <Suspense fallback={<div className="hero-still" />}>
+    <>
+    <div className="hero-still" />
+    {ready && <Suspense fallback={null}>
       <LiquidEther className="hero-fluid" colors={THERMAL} mouseForce={22} cursorSize={120} intensity={1.7} autoSpeed={0.35} autoIntensity={3} resolution={0.4} maxDevicePixelRatio={1.5} />
-    </Suspense>
+    </Suspense>}
+    </>
+  );
+}
+
+function MotionToggle() {
+  const [show, setShow] = useState(false);
+  useEffect(() => setShow(isDeviceReducing()), []);
+  if (!show) return null;
+  const forced = isMotionForced();
+  return (
+    <button className="motion-toggle" onClick={() => setMotion(!forced)}>
+      {forced ? 'Hareketi durdur' : 'Hareketi aç'}
+    </button>
   );
 }
 
@@ -106,6 +122,7 @@ function Hero() {
           </div>
         </div>
         <img className="hero-wall" src={WALL.src} alt={WALL.alt} width="836" height="470" fetchPriority="high" />
+        <MotionToggle />
       </div>
     </section>
   );
