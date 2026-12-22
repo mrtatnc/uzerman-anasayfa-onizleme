@@ -60,9 +60,6 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); line-height: 1.06; font-weight: 600
 .button-warm { background: var(--coral); color: var(--navy); }
 .button-warm:hover { background: var(--navy); color: #fff; }
 
-.motion-toggle { position: absolute; right: 24px; bottom: 16px; padding: 10px 18px; border: 0; border-radius: 999px; background: #fff; color: var(--navy); font-size: .9375rem; font-weight: 600; cursor: pointer; }
-.motion-toggle:hover { background: var(--sky); }
-
 /* Prices */
 .prices { background: var(--sky); padding-block: 40px 56px; }
 .prices-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(24px, 4vw, 64px); }
@@ -183,7 +180,6 @@ form .button { justify-self: start; }
 @media (max-width: 1000px) {
   .hero { min-height: 0; }
   .hero-wall { width: 100%; margin-left: 0; order: 2; }
-  .motion-toggle { position: static; justify-self: start; }
   .hero::after { background: linear-gradient(rgb(6 32 58 / .5), rgb(6 32 58 / .2)); }
   .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: 84px 32px; gap: 20px; }
   .prices-top { grid-template-columns: 1fr; justify-items: start; gap: 16px; }
@@ -224,8 +220,4 @@ form .button { justify-self: start; }
   .action { width: 100%; min-height: 76px; }
   .prices ul { grid-template-columns: 1fr; }
   .prices .button { width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  html:not(.motion-on) *, html:not(.motion-on) *::before, html:not(.motion-on) *::after { transition: none !important; animation: none !important; }
 }

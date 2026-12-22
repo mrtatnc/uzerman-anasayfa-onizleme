@@ -9,7 +9,6 @@ import {
   EMAIL, FAQ, LEGAL, LOGO, MAPS, NAV, PHONE, PRICE_CATEGORIES, PRICE_FACTS, PRICE_LIST, REFERENCES, SERVICES,
   SITE, STEPS, STORE, TOOLS, WALL, WHATSAPP_DEFAULT, whatsappLink
 } from './content';
-import { isDeviceReducing, isMotionForced, setMotion } from './motion';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -66,7 +65,6 @@ function Header() {
 }
 
 // Sabit kare hemen görünür; hareketli akışkan hazır olunca üstüne gelir.
-// "Hareketi azalt" açık olan cihazlarda sabit kare kalır.
 function HeroFluid() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -86,18 +84,6 @@ function HeroFluid() {
       <LiquidEther className="hero-fluid" colors={THERMAL} mouseForce={22} cursorSize={120} intensity={1.7} autoSpeed={0.35} autoIntensity={3} resolution={0.4} maxDevicePixelRatio={1.5} />
     </Suspense>}
     </>
-  );
-}
-
-function MotionToggle() {
-  const [show, setShow] = useState(false);
-  useEffect(() => setShow(isDeviceReducing()), []);
-  if (!show) return null;
-  const forced = isMotionForced();
-  return (
-    <button className="motion-toggle" onClick={() => setMotion(!forced)}>
-      {forced ? 'Hareketi durdur' : 'Hareketi aç'}
-    </button>
   );
 }
 
@@ -122,7 +108,6 @@ function Hero() {
           </div>
         </div>
         <img className="hero-wall" src={WALL.src} alt={WALL.alt} width="836" height="470" fetchPriority="high" />
-        <MotionToggle />
       </div>
     </section>
   );
